@@ -1,0 +1,19 @@
+<div class="container">
+  <div class="card">
+    <h1>🔐 OIDC Secure Login</h1>
+
+    <div *ngIf="!isAuthenticated">
+      <p>Access your secure dashboard</p>
+      <button class="login-btn" (click)="login()">Sign in with Google</button>
+    </div>
+
+    <div *ngIf="isAuthenticated">
+      <p class="success-msg">✅ Logged in successfully!</p>
+      <div class="user-info">
+        <p><strong>Name:</strong> {{ userData?.name }}</p>
+        <p><strong>Email:</strong> {{ userData?.email }}</p>
+      </div>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</div>
